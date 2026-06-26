@@ -1,0 +1,100 @@
+﻿@{
+    ViewBag.Title = "Solicitar Adopción - Mascota Segura";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card shadow-lg" style="border: 2px solid #17c9d3; border-radius: 15px;">
+            <div class="card-body p-5">
+                <h2 class="text-center mb-4" style="color: #17c9d3;">
+                    <i class="fas fa-paw"></i> Solicitud de Adopción
+                </h2>
+
+                @if (!string.IsNullOrEmpty(ViewBag.Error))
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <strong>Error:</strong> @ViewBag.Error
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                <form action="/Adopcion/SolicitarAdopcion" method="POST" target="_blank">
+                    <div class="mb-3">
+                        <label for="NombreMascota" class="form-label fw-bold" style="color: #17c9d3;">Mascota a Adoptar</label>
+                        <input type="text" class="form-control" id="NombreMascota" name="NombreMascota" value="@(ViewBag.NombreMascota ?? "Mascota Seleccionada")" readonly style="background-color: #e9ecef;">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="NombreUsuario" class="form-label fw-bold" style="color: #17c9d3;">Tu Nombre</label>
+                        <input type="text" class="form-control" id="NombreUsuario" name="NombreUsuario" required placeholder="Ingresa tu Nombre completo">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="vivienda" class="form-label fw-bold" style="color:#17c9d3;">Tipo de Vivienda</label>
+                        <select class="form-control" id="vivienda" name="vivienda" required>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="Casa">Casa</option>
+                            <option value="Apartamento">Apartamento</option>
+                            <option value="Finca/Rural">Finca / Rural</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="experiencia" class="form-label fw-bold" style="color:#17c9d3;">¿Has tenido mascotas antes?</label>
+                        <select class="form-control" id="experiencia" name="experiencia" required>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="Si">Sí</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="motivo" class="form-label fw-bold" style="color: #17c9d3;">¿Por qué te gustaría adoptar?</label>
+                        <textarea class="form-control" id="motivo" name="motivo" rows="4" required placeholder="CuéntaúNos un poco sobre por qué deseas darle un hogar..."></textarea>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-lg" style="background-color: #17c9d3; color: white; border: none; border-radius: 10px; font-weight: bold;">
+                            ✓ Enviar Solicitud
+                        </button>
+                        <a href="/Adopcion/Index" class="btn btn-outline-secondary btn-lg" style="border-radius: 10px;">
+                             ◀ Volver a Adopción
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control:focus {
+        border-color: #17c9d3;
+        box-shadow: 0 0 0 0.2rem rgba(50, 189, 213, 0.25);
+    }
+
+    .form-label {
+        margin-bottom: 0.5rem;
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Pre-llenar Nombre de usuario si inició sesión
+        var usuarioActivo = localStorage.getItem("usuarioLogueado");
+        if (usuarioActivo) {
+            document.getElementById("NombreUsuario").value = usuarioActivo;
+        }
+
+        // Recuperar Nombre de la mascota si se pasó por localStorage (Opcional extra)
+        var mascotaAdopcion = localStorage.getItem("mascotaAdopcion");
+        if (mascotaAdopcion) {
+            document.getElementById("NombreMascota").value = mascotaAdopcion;
+            // Lo limpiamos después de usarlo
+            localStorage.removeItem("mascotaAdopcion");
+        }
+    });
+</script>
+
+

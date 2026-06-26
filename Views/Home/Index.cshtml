@@ -1,0 +1,233 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    /* HERO */
+    .hero {
+        height: 85vh;
+        background-image: url('/Imagenes/mascotas/mascotas.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: No-repeat;
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+    }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+        }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 1200px;
+        padding-left: 40px ;
+        padding-top: 150px;
+        color: white;
+    }
+
+        .hero-content h1 {
+            color: #f4ff84;       font-size: 4rem;
+            margin-bottom: 20px;
+            max-width: 650px;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+    .btn-hero {
+        display: inline-block;
+        margin-top: 30px;
+        background: #3b82f6;
+        color: white;
+        text-decoration: none;
+        padding: 14px 30px;
+        border-radius: 50px;
+        font-weight: bold;
+    }
+
+    /* ABOUT */
+    .about-section {
+        padding: 80px 40px;
+        text-align: center;
+        background: #fbffec;
+    }
+
+        .about-section h2 {
+            color: #60603f;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .about-section p {
+            max-width: 900px;
+            margin: auto;
+            line-height: 1.8;
+            color: #3f3f3f;
+        }
+
+    .about-cards {
+        margin-top: 50px;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .about-card {
+        background: #fdffe1;
+        width: 400px;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+        .about-card h3 {
+            color: #60603f;
+            margin-bottom: 15px;
+        }
+
+    /* SERVICES */
+    .services {
+        padding: 80px 40px;
+        text-align: center;
+        background: #fff1f9;
+    }
+
+        .services h2 {
+            color: #a7054b;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+    .cards {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin-top: 40px;
+    }
+
+    .card {
+        background: #f9f6f8;
+        padding: 30px;
+        width: 280px;
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+        .card h3 {
+            color: #a7054b;
+            margin-bottom: 15px;
+        }
+
+    /* STATS */
+    .stats {
+        padding: 60px 40px;
+        background: #e4ee7b;
+        color: #454545;
+        display: flex;
+        justify-content: space-around;
+        text-align: center;
+        flex-wrap: wrap;
+    }
+
+        .stats h3 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+
+</style>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Cuidamos a tus amigos peludos</h1>
+        <p>
+            Protección, amor y bienestar para tus mascotas.
+            Siempre contigo cuando mÃ¡s lo necesitas.
+        </p>
+    </div>
+</section>
+
+<section class="about-section">
+    <h2>¿Quienes Somos?</h2>
+    <p>
+        En <strong>Mascota Segura</strong> somos una plataforma comprometida con el bienestar,
+        cuidado y protección de las mascotas. Buscamos brindar herramientas tecNolÃ³gicas
+        que ayuden a las familias a ofrecer una mejor calidad de vida a sus compañeros peludos.
+    </p>
+
+    <div class="about-cards">
+        <div class="about-card">
+            <h3>Misión</h3>
+            <p>
+                En Mascota Segura cuidamos la salud y el bienestar de las mascotas con amor, compromiso y atención de calidad. También rescatamos animales en situación de calle, ayudándolos a recuperarse y encontrar un hogar donde reciban el cariño y el cuidado que merecen.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h3>Visión</h3>
+            <p>     
+                Ser la veterinaria más querida y confiable de Medellín, reconocida por transformar la vida de animales en situación de calle a través de un servicio integral con corazón. Queremos liderar un movimiento que inspire a más familias a adoptar, donar y cuidar, construyendo una ciudad donde ninguna mascota se quede sin un hogar.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="services">
+    <h2>Nuestros Servicios</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Citas rapidas</h3>
+            <p>Agenda de forma facil y segura una cita con nuestros veterianarios.</p>
+        </div>
+
+        <div class="card">
+            <h3>Adopta a un peludito</h3>
+            <p>Brinda un nuevo hogar y amor a un nuevo integrante de la familia.</p>
+        </div>
+
+        <div class="card">
+            <h3>Los mejores productos</h3>
+            <p>Contamos con los mejores productos y todo lo que necesitas para tu mascota.</p>
+        </div>
+    </div>
+</section>
+
+<section class="stats">
+    <div>
+        <h3>+500</h3>
+        <p>Mascotas Registradas</p>
+    </div>
+
+    <div>
+        <h3>+120</h3>
+        <p>Reencuentros Exitosos</p>
+    </div>
+
+    <div>
+        <h3>24/7</h3>
+        <p>Disponibilidad</p>
+    </div>
+</section>
+
+

@@ -1,0 +1,107 @@
+/* ==========================================
+   ESTILOS GLOBALES - MASCOTA SEGURA
+   ========================================== */
+
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 80px; /* Espacio extra abajo para el footer */
+    background: url('/Imagenes/fondo.jpg') no-repeat center center fixed;
+    background-size: cover;
+    background-color: #fcfbfe; /* Un blanco con un toque sutil de morado de fondo */
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+/* ==========================================
+   PALETA DE COLORES Y ENFOQUES (Focus)
+   Morado (#561285) | Cyan (#32bdd5) | Amarillo (#f3be11)
+   ========================================== */
+
+/* Iluminación de cajas de texto y botones al hacer clic (Usa Cyan y Morado) */
+.form-control:focus, .form-check-input:focus {
+    border-color: #17c9d3 !important;
+    box-shadow: 0 0 0 0.1rem #ffffff, 0 0 0 0.25rem rgba(86, 18, 133, 0.25) !important;
+}
+
+.btn:focus, .btn:active:focus {
+    box-shadow: 0 0 0 0.1rem #ffffff, 0 0 0 0.25rem #32bdd5 !important;
+}
+
+/* ==========================================
+   COMPONENTES PERSONALIZADOS DE LA VETERINARIA
+   ========================================== */
+
+/* Contenedor principal del Login/Vistas (Súper redondeado y tierno) */
+.main-container {
+    background-color: rgba(255, 255, 255, 0.96);
+    padding: 40px;
+    border-radius: 24px; /* Bordes amigables y curvados */
+    box-shadow: 0 12px 35px rgba(86, 18, 133, 0.1); /* Sombra morada muy suave */
+    margin-top: 40px;
+    margin-bottom: 40px;
+    border: 1px solid rgba(50, 189, 213, 0.2); /* Borde sutil cyan */
+}
+
+/* Etiquetas flotantes del formulario */
+.form-floating > label {
+    color: #17c9d3; /* Texto de las etiquetas en morado */
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+    color: #32bdd5; /* Se vuelve cyan cuando escribes */
+}
+
+/* Ajuste de placeholders flotantes */
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+    color: #6c757d;
+    text-align: start;
+}
+
+/* ==========================================
+   BOTONES CON ESTILO DE MASCOTAS (Curvas totales)
+   ========================================== */
+
+/* Botón Principal (Morado que cambia a Cyan) */
+.btn-primary {
+    background-color: #17c9d3 !important;
+    border-color: #17c9d3 !important;
+    color: #ffffff !important;
+    border-radius: 50px !important; /* Estilo píldora, sin esquinas duras */
+    font-weight: 600;
+    padding: 10px 30px !important;
+    transition: all 0.3s ease;
+}
+
+    .btn-primary:hover {
+        background-color: #32bdd5 !important;
+        border-color: #32bdd5 !important;
+        box-shadow: 0 6px 20px rgba(50, 189, 213, 0.3);
+        transform: translateY(-2px);
+    }
+
+/* Botón Secundario o de Alerta (Amarillo tierno) */
+.btn-warning {
+    background-color: #f3be11 !important;
+    border-color: #f3be11 !important;
+    color: #111111 !important;
+    border-radius: 50px !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+    .btn-warning:hover {
+        background-color: #dbab0f !important;
+        box-shadow: 0 6px 20px rgba(243, 190, 17, 0.3);
+        transform: translateY(-2px);
+    }

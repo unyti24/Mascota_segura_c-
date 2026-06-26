@@ -1,0 +1,183 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Ingreso - Mascota Segura";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div id="seccionLogin" class="card p-4 shadow-sm" style="border-radius: 20px; border: 1px solid rgba(59, 130, 246, 0.2);">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold" style="color: #a7054b;"> Iniciar Sesión</h2>
+                    <p class="text-muted">Ingresa a tu cuenta de Mascota Segura</p>
+                </div>
+
+                <form id="formLogin">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold" style="color: #a7054b;">Correo Electrónico</label>
+                        <input type="email" id="loginCorreo" class="form-control" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold" style="color: #a7054b;">Contraseña</label>
+                        <input type="password" id="loginContrasena" class="form-control" placeholder="••••••••" required>
+                    </div>
+
+                    <button type="button" onclick="procesarLogin()" class="btn btn-primary w-100 mb-3" style="background: #a7054b; border-color: #a7054b;">
+                        Ingresar a mi Cuenta
+                    </button>
+
+                    <div class="text-center">
+                        <p class="text-muted small">¿¿No tienes una cuenta aún? <a href="#" onclick="mostrarRegistro()" style="color: #a7054b; font-weight: bold; text-decoration: none;">Regístrate aquíí</a></p>
+                    </div>
+                </form>
+            </div>
+
+            <div id="seccionRegistro" class="card p-4 shadow-sm d-none" style="border-radius: 20px; border: 1px solid rgba(59, 130, 246, 0.3);">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold" style="color: #a7054b;"> Crear Cuenta</h2>
+                    <p class="text-muted">Únete a nuestra comunidad de huellitas</p>
+                </div>
+
+                <form id="formRegistro">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold" style="color: #a7054b;">Nombre Completo</label>
+                        <input type="text" id="regNombre" class="form-control" placeholder="Ej. Daniela" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold" style="color:#a7054b;">Correo Electrónico</label>
+                        <input type="email" id="regCorreo" class="form-control" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold" style="color: #a7054b;">Contraseña</label>
+                        <input type="password" id="regContrasena" class="form-control" placeholder="Mínimo 6 caracteres" required>
+                    </div>
+
+                    <button type="button" onclick="procesarRegistro()" class="btn btn-primary w-100 mb-3" style="color: white !important;">
+                        Crear mi Cuenta
+                    </button>
+
+                    <div class="text-center">
+                        <p class="text-muted small">¿¿Ya tienes cuenta? <a href="#" onclick="mostrarLogin()" style="color: #e4ee7b; font-weight: bold; text-decoration: none;">Inicia sesión aquíí</a></p>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    // Variables para alternar los formularios
+    var seccionLogin = document.getElementById("seccionLogin");
+    var seccionRegistro = document.getElementById("seccionRegistro");
+
+    function mostrarRegistro() {
+        seccionLogin.classList.add("d-none");
+        seccionRegistro.classList.remove("d-none");
+    }
+
+    function mostrarLogin() {
+        seccionRegistro.classList.add("d-none");
+        seccionLogin.classList.remove("d-none");
+    }
+
+    // LÓGICA 1: GUARDAR USUARIO EN MEMORIA (Crear Cuenta)
+    function procesarRegistro() {
+        var Nombre = document.getElementById("regNombre").value;
+        var correo = document.getElementById("regCorreo").value;
+        var contrasena = document.getElementById("regContrasena").value;
+
+        if (Nombre == "" || correo == "" || contrasena == "") {
+            alert("Por favor, llena todos los campos para registrarte.");
+            return;
+        }
+
+        var usuario = {
+            Nombre: Nombre,
+            Correo: correo,
+            Contrasena: contrasena,
+            Rol: "Usuario"
+        };
+
+        fetch('/Usuario/Registrar', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(usuario)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert(data.message);
+                document.getElementById("formRegistro").reset();
+                mostrarLogin();
+                document.getElementById("loginCorreo").value = correo; // Autocompletar el correo
+            } else {
+                alert(data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert("Hubo un error de conexión al intentar registrarte.");
+        });
+    }
+
+    // LÓGICA 2: VALIDAR INGRESO (Iniciar Sesión)
+    function procesarLogin() {
+        var correo = document.getElementById("loginCorreo").value;
+        var contrasena = document.getElementById("loginContrasena").value;
+
+        if (correo == "" || contrasena == "") {
+            alert("Por favor, ingresa tu correo y contraseña.");
+            return;
+        }
+
+        var credenciales = {
+            Correo: correo,
+            Contrasena: contrasena
+        };
+
+        fetch('/Usuario/ProcesarLogin', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(credenciales)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert("👋 ¡Bienvenido, " + data.usuario.nombre + "!");
+
+                // Guardamos en la sesión para que el Layout se entere de quién ingresó
+                localStorage.setItem("usuarioLogueado", data.usuario.nombre);
+                localStorage.setItem("usuarioCorreo", data.usuario.correo);
+                localStorage.setItem("rol", data.usuario.rol || "Usuario");
+                
+                if (data.usuario.rol === "Admin") {
+                    window.location.replace("/Admin/Index");
+                } else {
+                    window.location.replace("/Home/Index");
+                }
+            } else {
+                // Usuario de respaldo por si No han registrado ninguNo todavía
+                if (correo === "admin@mascotasegura.com" && contrasena === "123456") {
+                    alert("👋 ¡Bienvenido Administrador!");
+                    localStorage.setItem("usuarioLogueado", "Administrador");
+                    localStorage.setItem("rol", "Admin");
+                    window.location.replace("/Admin/Index");
+                } else {
+                    alert(data.message);
+                }
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert("Hubo un error de conexión al intentar iniciar sesión.");
+        });
+    }
+</script>
+
+

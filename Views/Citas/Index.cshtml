@@ -1,0 +1,82 @@
+﻿@using Mascota_Segura.Controllers;
+@model List<Cita>
+
+@{
+    ViewBag.Title = "Mis Citas - Mascota Segura";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 style="color: #a7054b;">Mis Citas Veterinarias</h1>
+            <a href="/Citas/Agendar" class="btn btn-lg" style="background-color: #a7054b; color: white; border: none; border-radius: 8px;">
+                + Nueva Cita
+            </a>
+        </div>
+    </div>
+</div>
+
+@if (Model == null || Model.Count == 0)
+{
+    <div class="alert alert-info" role="alert">
+        <h4 class="alert-heading">No tienes citas agendadas</h4>
+        <p>Haz clic en el botón <strong>"+ Nueva Cita"</strong> para agendar una cita con nuestros veterinarios.</p>
+    </div>
+}
+else
+{
+    <div class="row">
+        @foreach (var cita in Model)
+        {
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm" style="border-left: 5px solid #e4ee7b; border-radius: 10px;">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h5 class="card-title" style="color: #a7054b;">@cita.Veterinario</h5>
+                                <p class="card-text text-muted">Veterinario: Dr. @cita.Veterinario</p>
+                            </div>
+                            <span class="badge" style="background-color: #e4ee7b;">@cita.Estado</span>
+                        </div>
+
+                        <hr />
+
+                        <div class="mb-3">
+                            <p class="mb-1"><strong>📅 Fecha:</strong> @cita.Fecha.ToString("dd/MM/yyyy")</p>
+                            <p class="mb-1"><strong>⏰ Hora:</strong> @cita.Hora</p>
+                            <p class="mb-1"><strong>🐾 Motivo:</strong> @cita.Motivo</p>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <form action="/Citas/Cancelar" method="POST">
+                                <input type="hidden" name="idCita" value="@cita.IdCita" />
+                                <button type="submit" class="btn btn-outline-danger w-100" onclick="return confirm('¿Deseas cancelar esta cita?')">
+                                    ❌ Cancelar Cita
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<style>
+    .card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15) !important;
+    }
+
+    .badge {
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+    }
+</style>
+
+

@@ -1,0 +1,100 @@
+﻿@model List<MascotaSegura.Entities.Productos.Productos>
+@{
+    ViewBag.Title = "Tienda - Mascota Segura";
+}
+
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <h1 class="display-5 fw-bold" style="color: #a7054b;"> Tienda de Productos para Mascotas</h1>
+            <div class="mx-auto" style="width: 60px; height: 3px; background-color: #e4ee7b; border-radius: 2px;"></div>
+        </div>
+    </div>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="alert alert-info text-center shadow-sm" style="border-radius: 10px;">
+            <p class="mb-0"> No hay productos disponibles en este momento. El administrador está surtiendo la tienda.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            @foreach (var producto in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0" style="border: 1px solid #e0e7ff !important; border-radius: 15px; overflow: hidden; background-color: #ffffff;">
+                        <div style="height: 220px; background-color: #f8fafc; display: flex; align-items: center; justify-content: center; padding: 15px;">
+                            <img src="@producto.Imagen_url" class="w-100 h-100" style="object-fit: contain;" alt="@producto.Nombre" />
+                        </div>
+
+                        <div class="card-body d-flex flex-column p-4">
+                            <h5 class="card-title fw-bold" style="color: #a7054b;">@producto.Nombre</h5>
+                            <p class="text-muted small mb-3">Disponibles: @producto.Stock unidades</p>
+
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <span class="fs-4 fw-bold" style="color: #a7054b;">$@producto.Precio.ToString("N0")</span>
+
+                                <button type="button" class="btn btn-agregar" onclick="agregarAlCarrito(@producto.Id_producto, '@Html.Raw(producto.Nombre.Replace("'", "\\'"))', @producto.Precio, '@producto.Imagen_url')" style="background-color: #a7054b; color: white; border: none; border-radius: 8px; padding: 8px 16px; font-weight: bold;">
+                                    Agregar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+
+    .card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15) !important;
+        }
+
+    .btn-agregar:hover {
+        background-color: #a7054b !important;
+        color: white !important;
+        transform: scale(1.05);
+        transition: all 0.2s ease-in-out;
+    }
+</style>
+
+<script>
+    function agregarAlCarrito(id, Nombre, precio, imagen) {
+        var carrito = JSON.parse(localStorage.getItem(getCarritoKey())) || [];
+        
+        // Verificar si el producto Ya está en el carrito
+        var productoExistente = carrito.find(p => p.id === id);
+        
+        if (productoExistente) {
+            productoExistente.cantidad++;
+        } else {
+            carrito.push({
+                id: id,
+                Nombre: Nombre,
+                precio: precio,
+                imagen: imagen,
+                cantidad: 1
+            });
+        }
+        
+        localStorage.setItem(getCarritoKey(), JSON.stringify(carrito));
+        
+        // Mostrar alerta o efecto
+        alert('🐾 ¡"' + Nombre + '" agregado al carrito!');
+        
+        // Actualizar el badge global si existe la función
+        if (typeof actualizarBadgeCarrito === 'function') {
+            actualizarBadgeCarrito();
+        }
+    }
+</script>
+
+

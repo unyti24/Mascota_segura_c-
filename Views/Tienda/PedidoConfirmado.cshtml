@@ -1,0 +1,247 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: #f8fafc;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .inicio-page {
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    /* HERO */
+    .hero-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        padding: 40px 20px;
+    }
+
+    .hero-card {
+        width: 100%;
+        max-width: 1300px;
+        min-height: 500px;
+        background: linear-gradient(135deg, #f8d7df, #fce7ec);
+        border-radius: 24px;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 60px;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        width: 50%;
+    }
+
+        .hero-content span {
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            color: white;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            max-width: 450px;
+        }
+
+        .hero-content p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+
+    .hero-buttons {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-primary, .btn-secondary {
+        text-decoration: none;
+        padding: 14px 28px;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: .3s ease;
+    }
+
+    .btn-primary {
+        background: #ff5c8d;
+        color: white;
+    }
+
+    .btn-secondary {
+        background: white;
+        color: #333;
+    }
+
+        .btn-primary:hover,
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+        }
+
+    .hero-image {
+        width: 45%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            object-fit: contain;
+        }
+
+    /* INFO */
+    .info-section {
+        max-width: 1200px;
+        margin: auto;
+        padding: 80px 20px;
+    }
+
+        .info-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            color: #1f2937;
+        }
+
+    .cards {
+        display: flex;
+        gap: 25px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .card {
+        width: 320px;
+        background: white;
+        padding: 35px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: #ff5c8d;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+    /* FOOTER */
+    footer {
+        margin-top: 40px;
+        background: #111827;
+        color: white;
+        text-align: center;
+        padding: 35px;
+    }
+
+        footer h3 {
+            margin-bottom: 10px;
+        }
+
+    /* RESPONSIVE */
+    @@media (max-width: 992px) {
+        .hero-card {
+            flex-direction: column;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .hero-content,
+        .hero-image {
+            width: 100%;
+        }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+                max-width: 100%;
+            }
+
+            .hero-content p {
+                max-width: 100%;
+            }
+
+        .hero-buttons {
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+    }
+</style>
+
+<div class="inicio-page">
+
+    <section class="hero-container">
+        <div class="hero-card">
+
+            <div class="hero-content">
+                <span>ðŸ¾ Mascota Segura</span>
+                <h1>Cuidamos a tus amigos peludos</h1>
+
+                <p>
+                    Protegemos a tus mascotas con amor, seguridad y tecNologÃ­a.
+                    Su bienestar siempre serÃ¡ nuestra prioridad.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary">Empezar</a>
+                    <a href="#" class="btn-secondary">Ver mÃ¡s</a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img src="~/img/perrito-banner.png" alt="Mascota" />
+            </div>
+
+        </div>
+    </section>
+
+    <section class="info-section">
+        <h2>Â¿Por quÃ© elegir Mascota Segura?</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Seguridad</h3>
+                <p>ProtecciÃ³n y cuidado en cada momento.</p>
+            </div>
+
+            <div class="card">
+                <h3>Confianza</h3>
+                <p>InformaciÃ³n siempre disponible y segura.</p>
+            </div>
+
+            <div class="card">
+                <h3>Amor</h3>
+                <p>Porque entendemos el valor de tu mascota.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h3>Mascota Segura</h3>
+        <p>Â© 2026 Todos los derechos reservados</p>
+    </footer>
+
+</div>
+

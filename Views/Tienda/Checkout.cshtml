@@ -1,0 +1,249 @@
+﻿@{
+    ViewBag.Title = "Checkout - Mascota Segura";
+
+    // 🌟 Simulamos los datos temporalmente para que compile en limpio
+    decimal subtotal = 0;
+    decimal impuesto = 0;
+    decimal envio = 0;
+    decimal total = 0;
+}
+
+<div class="row justify-content-center py-4">
+    <div class="col-lg-10">
+        <h1 class="mb-4 fw-bold" style="color: #a7054b;">💳 Finalizar Compra</h1>
+
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="card shadow-sm mb-4" style="border: none; border-radius: 12px; overflow: hidden; background-color: #ffffff;">
+                    <div class="card-header py-3" style="background-color: #a7054b; color: white; border: none;">
+                        <h5 class="mb-0 fw-bold">📍 Información de Envío</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <form onsubmit="vaciarCarrito(event)">
+                            <div class="mb-3">
+                                <label for="direccion" class="form-label fw-bold" style="color: #a7054b;">Dirección</label>
+                                <input type="text" class="form-control" id="direccion" name="direccion" required placeholder="Calle, número y apartamento">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="ciudad" class="form-label fw-bold" style="color: #a7054b;">Ciudad</label>
+                                <input type="text" class="form-control" id="ciudad" name="ciudad" required placeholder="Tu ciudad">
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="metodoPago" class="form-label fw-bold" style="color: #a7054b;">Método de Pago</label>
+                                <select class="form-control" id="metodoPago" name="metodoPago" required>
+                                    <option value="">-- Seleccionar --</option>
+                                    <option value="Tarjeta">Tarjeta de Crédito</option>
+                                    <option value="Transferencia">Transferencia Bancaria</option>
+                                    <option value="PayPal">PayPal</option>
+                                    <option value="Efectivo">Efectivo en Entrega</option>
+                                </select>
+                            </div>
+
+                            <h5 style="color: #a7054b; margin-bottom: 20px; border-bottom: 2px solid #e0e7ff; padding-bottom: 10px;" class="fw-bold">
+                                Información de Facturación
+                            </h5>
+
+                            <div class="mb-3">
+                                <label for="Nombre" class="form-label fw-bold" style="color: #a7054b;">Nombre Completo</label>
+                                <input type="text" class="form-control" id="Nombre" name="Nombre" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="correo" class="form-label fw-bold" style="color: #a7054b;">Correo Electrónico</label>
+                                <input type="email" class="form-control" id="correo" name="correo" required>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="telefoNo" class="form-label fw-bold" style="color: #a7054b;">TeléfoNo</label>
+                                <input type="tel" class="form-control" id="telefoNo" name="telefoNo" required>
+                            </div>
+
+                            <div class="form-check mb-4">
+                                <input type="checkbox" class="form-check-input" id="termiNos" required>
+                                <label class="form-check-label" for="termiNos">
+                                    Acepto los <a href="#" style="color: #a7054b; text-decoration: none; font-weight: bold;">térmiNos y condiciones</a>
+                                </label>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-lg text-white" style="background-color: #a7054b; border: none; border-radius: 8px; font-weight: bold;">
+                                    ✓ Confirmar Pedido
+                                </button>
+                                <a href="/Tienda/Index" class="btn btn-outline-secondary btn-lg" style="border-radius: 8px;">
+                                    ◀ Volver a la Tienda
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card shadow-sm" style="border: none; border-radius: 12px; background-color: #ffffff; overflow: hidden;">
+                    <div class="card-header py-3" style="background-color: #a7054b; color: white; border: none;">
+                        <h5 class="mb-0 fw-bold">📦 Resumen del Pedido</h5>
+                    </div>
+                    <div class="card-body p-4 text-center py-5" id="resumenVacio">
+                        <div class="text-muted mb-3" style="font-size: 3rem;">🛒</div>
+                        <p class="text-muted fw-bold">El carrito está vacío.</p>
+                        <a href="/Tienda/Index" class="btn btn-outline-secondary mt-3">Ir a comprar</a>
+                    </div>
+                    
+                    <div class="card-body p-4 d-none" id="resumenLleNo">
+                        <div id="listaProductos" class="text-start mb-4">
+                            <!-- Productos inyectados por JS -->
+                        </div>
+
+                        <hr class="my-4" />
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal:</span>
+                            <span class="fw-bold" style="color: #a7054b;" id="lblSubtotal">$0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3 pb-3 border-bottom">
+                            <span>Envío:</span>
+                            <span class="fw-bold" style="color: #a7054b;">Gratis</span>
+                        </div>
+                        <div class="d-flex justify-content-between fs-4">
+                            <strong>Total:</strong>
+                            <strong style="color: #a7054b;" id="lblTotal">$0</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control:focus {
+        border-color: #e4ee7b;
+        box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+    }
+
+    .form-check-input:checked {
+        background-color: #a7054b;
+        border-color: #a7054b;
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var carrito = JSON.parse(localStorage.getItem(getCarritoKey())) || [];
+        var resumenVacio = document.getElementById("resumenVacio");
+        var resumenLleNo = document.getElementById("resumenLleNo");
+        var listaProductos = document.getElementById("listaProductos");
+        var btnConfirmar = document.querySelector("button[type='submit']");
+        
+        if (carrito.length === 0) {
+            resumenVacio.classList.remove("d-none");
+            resumenLleNo.classList.add("d-none");
+            btnConfirmar.disabled = true; // No pueden confirmar un carrito vacío
+        } else {
+            resumenVacio.classList.add("d-none");
+            resumenLleNo.classList.remove("d-none");
+            btnConfirmar.disabled = false;
+            
+            var subtotal = 0;
+            var html = "";
+            
+            carrito.forEach(function(item, index) {
+                var itemTotal = item.precio * item.cantidad;
+                subtotal += itemTotal;
+                
+                var imgPath = '/img/default-product.png';
+                if (item.imagen) {
+                    if (item.imagen.startsWith('http')) {
+                        imgPath = item.imagen;
+                    } else {
+                        imgPath = item.imagen.replace('~', '');
+                        if (!imgPath.startsWith('/')) imgPath = '/' + imgPath;
+                    }
+                }
+                html += `
+                <div class="d-flex align-items-center mb-3 p-3 border rounded shadow-sm bg-white">
+                    <img src="${imgPath}" style="width: 60px; height: 60px; object-fit: contain; border-radius: 8px; margin-right: 15px; border: 1px solid #e0e7ff; background-color: #f4f7f6;">
+                    <div class="flex-grow-1">
+                        <h6 class="mb-1 fw-bold" style="color: #a7054b;">${item.Nombre}</h6>
+                        <small class="text-muted">Cantidad: ${item.cantidad} x $${item.precio.toLocaleString('es-CO')}</small>
+                    </div>
+                    <div class="text-end me-3">
+                        <div class="fw-bold fs-5" style="color: #a7054b;">$${itemTotal.toLocaleString('es-CO')}</div>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="eliminarItem(${index})" title="Eliminar Producto" style="border-radius: 50%; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; padding: 0;">
+                        <span style="font-size: 1.2rem; line-height: 1;">&times;</span>
+                    </button>
+                </div>
+                `;
+            });
+            
+            listaProductos.innerHTML = html;
+            
+            document.getElementById("lblSubtotal").innerText = "$" + subtotal.toLocaleString('es-CO');
+            document.getElementById("lblTotal").innerText = "$" + subtotal.toLocaleString('es-CO');
+        }
+    });
+
+    function vaciarCarrito(event) {
+        event.preventDefault(); // Evita que se recargue la página o vaYa a una URL extraña
+        
+        var carrito = JSON.parse(localStorage.getItem(getCarritoKey())) || [];
+        if(carrito.length === 0) return;
+        
+        var direccion = document.getElementById("direccion").value;
+        var ciudad = document.getElementById("ciudad").value;
+        var metodoPago = document.getElementById("metodoPago").value;
+        var Nombre = document.getElementById("Nombre").value;
+        var telefoNo = document.getElementById("telefoNo").value;
+
+        // Construir el mensaje para WhatsApp
+        var mensaje = "🐾 *¡¡Hola Mascota Segura!* Quiero realizar el siguiente pedido:\n\n";
+        var total = 0;
+        
+        carrito.forEach(function(item) {
+            var itemTotal = item.precio * item.cantidad;
+            mensaje += `🔹 ${item.cantidad}x ${item.Nombre} - $${itemTotal.toLocaleString('es-CO')}\n`;
+            total += itemTotal;
+        });
+        
+        mensaje += `\n💰 *TOTAL a Pagar: $${total.toLocaleString('es-CO')}*\n\n`;
+        mensaje += `📍 *Datos de Entrega:*\n`;
+        mensaje += `👤 Nombre: ${Nombre}\n`;
+        mensaje += `🏠 Dirección: ${direccion}, ${ciudad}\n`;
+        mensaje += `📞 TeléfoNo: ${telefoNo}\n`;
+        mensaje += `💳 Pago: ${metodoPago}\n\n`;
+        mensaje += `¡Quedo atento a la confirmación!`;
+
+        var numeroWhatsApp = "573233328409";
+        var url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+
+        // Vaciar el carrito
+        localStorage.removeItem(getCarritoKey());
+        if (typeof actualizarBadgeCarrito === 'function') {
+            actualizarBadgeCarrito();
+        }
+
+        // Redirigir a WhatsApp
+        window.location.href = url;
+    }
+
+    function eliminarItem(index) {
+        var carrito = JSON.parse(localStorage.getItem(getCarritoKey())) || [];
+        if (index >= 0 && index < carrito.length) {
+            carrito.splice(index, 1);
+            localStorage.setItem(getCarritoKey(), JSON.stringify(carrito));
+            
+            // Refrescar el badge global
+            if (typeof actualizarBadgeCarrito === 'function') {
+                actualizarBadgeCarrito();
+            }
+            
+            // Recargar la página para reflejar los cambios
+            window.location.reload();
+        }
+    }
+</script>
+
+

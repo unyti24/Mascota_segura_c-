@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="../MascotaSegura.BLL/MascotaSegura.BLL.csproj" Id="a56c6bc6-3f77-4ebd-b943-2dfdd6a17c45" />
+  <Project Path="../MascotaSegura.DAL/MascotaSegura.DAL.csproj" Id="0182f23b-cde4-47fa-9e28-18b6aa0a2701" />
+  <Project Path="../MascotaSegura.Entities/MascotaSegura.Entities.csproj" Id="a869de6c-d4b7-422e-9555-ec520fcb9220" />
+  <Project Path="../MascotaSegura.UI/MascotaSegura.UI.csproj" Id="9a8f806f-d9ae-4bd0-9a0c-db46e83b7481" />
+  <Project Path="../MascotaSegura.Utils/MascotaSegura.Utils.csproj" Id="1807cbc7-62dc-4f38-9ce9-f2a3f45efaba" />
+  <Project Path="Mascota_Segura.csproj" />
+</Solution>

@@ -1,0 +1,104 @@
+﻿@{
+    ViewBag.Title = "Agendar Cita - Mascota Segura";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card shadow-lg" style="border: 2px solid #e3e5e6; border-radius: 15px;">
+            <div class="card-body p-5">
+                <h2 class="text-center mb-4" style="color:#a7054b;">
+                    <i class="fas fa-calendar-alt"></i> Agendar Nueva Cita
+                </h2>
+
+                @if (!string.IsNullOrEmpty(ViewBag.Error))
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <strong>Error:</strong> @ViewBag.Error
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                @if (!string.IsNullOrEmpty(ViewBag.Mensaje))
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <strong>Ã‰xito:</strong> @ViewBag.Mensaje
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                <form action="/Citas/CrearCita" method="POST" target="_blank">
+                    <div class="mb-3">
+                        <label for="veterinario" class="form-label fw-bold" style="color: #a7054b;">Veterinario</label>
+                        <select class="form-control" id="veterinario" name="veterinario" required>
+                            <option value="">-- Seleccionar Veterinario --</option>
+                            <option value="Dr. Carlos PÃ©rez">Dr. Carlos PÃ©rez - Especialista en Perros</option>
+                            <option value="Dra. MarÃ­a GarcÃ­a">Dra. MarÃ­a GarcÃ­a - Especialista en Gatos</option>
+                            <option value="Dr. Juan LÃ³pez">Dr. Juan LÃ³pez - Medicina General</option>
+                            <option value="Dra. Sandra RodrÃ­guez">Dra. Sandra RodrÃ­guez - CirugÃ­a</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="fecha" class="form-label fw-bold" style="color: #a7054b;">Fecha</label>
+                        <input type="date" class="form-control" id="fecha" name="fecha" required min="@DateTime.Now.Date.ToString("yyyy-MM-dd")">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="hora" class="form-label fw-bold" style="color: #a7054b;">Hora</label>
+                        <input type="time" class="form-control" id="hora" name="hora" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="motivo" class="form-label fw-bold" style="color:#a7054b;">Motivo de la Consulta</label>
+                        <select class="form-control" id="motivo" name="motivo" required>
+                            <option value="">-- Seleccionar Motivo --</option>
+                            <option value="Check-up General">Check-up General</option>
+                            <option value="Vacunación">Vacunación</option>
+                            <option value="DesparasitaciÃ³n">Desparasitación</option>
+                            <option value="CirugÃ­a">Cirugí­a</option>
+                            <option value="Limpieza de Dientes">Limpieza de Dientes</option>
+                            <option value="Seguimiento">Seguimiento</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="observaciones" class="form-label fw-bold" style="color:#a7054b;">Observaciones o Comentarios</label>
+                        <textarea class="form-control" id="observaciones" name="observaciones" rows="4" placeholder="Cuentanos más sobre la cita..."></textarea>
+                    </div>
+
+                    <div class="alert alert-info" role="alert">
+                        <strong>Importante:</strong> Las citas se agendan en su horario disponible. Recibiras la confirmación por correo o WhatsApp.
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-lg" style="background-color:#a7054b; color: white; border: none; border-radius: 10px; font-weight: bold;">
+                            Agendar Cita
+                        </button>
+                        <a href="/Citas/Index" class="btn btn-outline-secondary btn-lg" style="border-radius: 10px;">
+                            ◀ Volver a Mis Citas
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control:focus,
+    .form-select:focus {
+        border-color: 2px solid #e1e1e1;
+        box-shadow: 0 0 0 0.2rem rgba(50, 189, 213, 0.25);
+    }
+
+    .alert {
+        border-radius: 10px;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+        cursor: pointer;
+    }
+</style>
+
+

@@ -1,0 +1,53 @@
+﻿<style >
+.hero-container {
+    padding: 40px;
+}
+
+.hero-card {
+    width: 100%;
+    min-height: 450px;
+    background: #f3be11;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 120px;
+    padding-bottom: 0;
+    padding-right: 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.hero-content {
+    width: 60%;
+}
+
+    .hero-content h1 {
+        font-size: 4rem;
+        margin-bottom: 20px;
+    }
+
+    .hero-content p {
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+    }
+
+.hero-image img {
+    width: 520px;
+}
+
+.info-section {
+    padding: 60px 40px;
+}
+
+.cards {
+    display: flex;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    flex: 1;
+}
+
+</style >
